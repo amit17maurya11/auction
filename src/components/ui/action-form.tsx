@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { reloadWithFlash } from "@/lib/flash";
 import { useFormStatus } from "react-dom";
 import type { ActionResult } from "@/lib/actions";
 import { buttonClass, type ButtonVariant } from "./button";
@@ -38,9 +37,6 @@ export function ActionForm({
     if (state?.ok) {
       if (resetOnSuccess) ref.current?.reset();
       onSuccess?.(state);
-      // Actions don't send a refreshed page back (see lib/revalidate.ts).
-      // A quick reload shows fresh data; the message is shown as a toast.
-      reloadWithFlash(state.message);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);

@@ -1,18 +1,9 @@
 /**
- * Server actions call `revalidatePath()` from here instead of "next/cache".
+ * Server actions import revalidatePath from here. It is Next's own
+ * implementation (re-exported) so actions return a freshly rendered page.
  *
- * Why: in production builds (Next 15.5), an action response that carries a
- * revalidated RSC tree for some admin pages never committed on the client —
- * the form stayed "Saving…" forever even though the data was saved. So
- * actions return only their result, and the client refreshes afterwards
- * (<ActionForm> calls router.refresh() on success; direct callers do too).
- * All app routes are dynamic (no data cache), so a client refresh always
- * renders fresh data.
- *
- * To restore Next's behaviour, re-export it instead:
- *   export { revalidatePath } from "next/cache";
+ * History: on Next 15.5 production builds, applying refreshed RSC trees on the
+ * client could hang forever (React left the transition suspended), so this was
+ * temporarily a no-op + full reload. Fixed by upgrading to Next 16.
  */
-export function revalidatePath(path: string, type?: "layout" | "page"): void {
-  void path;
-  void type;
-}
+export { revalidatePath } from "next/cache";

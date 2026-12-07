@@ -1,6 +1,6 @@
 # CricAuction — cricket tournament registration & live auction platform
 
-Next.js 15 (App Router, Server Actions) + Supabase (Postgres, Auth, Storage, Realtime, RLS).
+Next.js 16 (App Router, Server Actions) + Supabase (Postgres, Auth, Storage, Realtime, RLS).
 
 ## Features
 
@@ -90,3 +90,13 @@ for f in supabase/migrations/*.sql; do cat "$f"; echo; done > supabase/setup_all
 - **Supabase** — database, auth (email/password), storage, realtime.
 - **Anthropic Claude API** (optional) — model `claude-opus-5-5` for the Auction Intelligence Assistant.
 - **YouTube / Vimeo** — embedded highlight links (privacy-enhanced embeds; no API key needed).
+
+## Running in production
+
+```bash
+npm run build && npx next start -p 3000 -H 0.0.0.0
+```
+
+Always use the production build for real use — `npm run dev` compiles pages on first visit (4–8 s) and is only for development. After changing code, rebuild and restart.
+
+Note: the project is on **Next 16**. Next 15.5 production builds left in-place page updates (form saves, live auction board) stuck; upgrading fixed it. Auth checks verify the Supabase JWT locally (`getClaims`, ES256 keys), and session/proxy logic lives in `src/proxy.ts`.

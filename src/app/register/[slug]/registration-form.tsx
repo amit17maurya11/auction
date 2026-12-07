@@ -1,6 +1,6 @@
 "use client";
 
-import { reloadWithFlash } from "@/lib/flash";
+import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { Download, ImageUp, Lock, RefreshCw, Smartphone } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -61,6 +61,7 @@ export function RegistrationForm({
   details: RegistrationDetails | null;
   existingProofUrl: string | null;
 }) {
+  const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [proofPreview, setProofPreview] = useState<string | null>(existingProofUrl);
@@ -118,7 +119,7 @@ export function RegistrationForm({
         return;
       }
       window.scrollTo({ top: 0 });
-      reloadWithFlash(res.message);
+      router.refresh();
     });
   }
 

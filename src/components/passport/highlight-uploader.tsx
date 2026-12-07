@@ -1,6 +1,6 @@
 "use client";
 
-import { reloadWithFlash } from "@/lib/flash";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Upload } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -15,6 +15,7 @@ type Mime = (typeof VIDEO_MIME_TYPES)[number];
 
 /** Validates + uploads a highlight file to private storage, then registers it server-side. */
 export function HighlightUploader({ userId, disabled }: { userId: string; disabled?: boolean }) {
+  const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -65,7 +66,7 @@ export function HighlightUploader({ userId, disabled }: { userId: string; disabl
     formRef.current?.reset();
     pick(undefined);
     setDone(res.message ?? "Uploaded.");
-    reloadWithFlash(res.message ?? "Uploaded.");
+    router.refresh();
   }
 
   const busy = stage !== "idle";
