@@ -20,7 +20,11 @@ export function SiteFooter() {
           <Link href="/settings" className="text-slate-600 hover:text-slate-900">Account</Link>
         </nav>
       </div>
-      <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400">© {new Date().getFullYear()} CricAuction</div>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-slate-100 py-4 text-xs text-slate-400">
+        <span>© {new Date().getFullYear()} CricAuction</span>
+        <Link href="/privacy" className="hover:text-slate-700">Privacy Policy</Link>
+        <Link href="/terms" className="hover:text-slate-700">Terms of Service</Link>
+      </div>
     </footer>
   );
 }
