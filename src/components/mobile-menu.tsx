@@ -3,13 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { LogIn, LogOut, Menu, Settings, X } from "lucide-react";
 import { cn } from "@/components/ui/cn";
 import type { NavItem } from "./site-header";
 
 export function MobileMenu({ nav, signedIn }: { nav: NavItem[]; signedIn: boolean }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- portal target only exists after mount
+  useEffect(() => setMounted(true), []);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -30,8 +34,10 @@ export function MobileMenu({ nav, signedIn }: { nav: NavItem[]; signedIn: boolea
       >
         {open ? <X className="size-6" /> : <Menu className="size-6" />}
       </button>
-      {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 animate-fade-up">
+      {/* Rendered into <body>: the header's backdrop blur would otherwise trap
+          this fixed panel inside the 64px header bar (making it invisible). */}
+      {open && mounted && createPortal(
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-lg animate-fade-up lg:hidden">
           <ul className="space-y-1">
             {nav.map((n) => {
               const base = n.href.split("?")[0]!;
@@ -63,7 +69,8 @@ export function MobileMenu({ nav, signedIn }: { nav: NavItem[]; signedIn: boolea
               </Link>
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
