@@ -74,7 +74,7 @@ export default async function PassportPage({ searchParams }: { searchParams: Pro
         <StatCard label="Certificates" value={certCount ?? 0} icon={<FileBadge />} className="col-span-2 sm:col-span-1" />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-2">
           <CardHeader icon={<QrCode />} title="Share your passport" description="Scan the QR code or send your link to organisers and team owners." />
           <CardBody>

@@ -26,13 +26,7 @@ const schema = z.object({
     .trim()
     .transform((v) => v.replace(/[\s-]/g, ""))
     .refine((v) => /^(\+91)?[6-9]\d{9}$/.test(v) || /^\+?\d{10,13}$/.test(v), "Enter a valid 10-digit mobile number"),
-  date_of_birth: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Enter your date of birth")
-    .refine((v) => {
-      const age = (Date.now() - new Date(v).getTime()) / (365.25 * 24 * 3600 * 1000);
-      return age >= 8 && age <= 80;
-    }, "Enter a valid date of birth"),
+  age: z.coerce.number({ message: "Enter your age" }).int("Enter your age in years").min(8, "Enter a valid age (8–80)").max(80, "Enter a valid age (8–80)"),
   jersey_name: z
     .string()
     .trim()
@@ -80,7 +74,7 @@ export async function submitRegistration(input: RegistrationInput): Promise<Acti
   const { error } = await supabase.rpc("submit_tournament_registration", {
     p_tournament: d.tournamentId,
     p_mobile: d.mobile,
-    p_date_of_birth: d.date_of_birth,
+    p_age: d.age,
     p_jersey_name: d.jersey_name,
     p_jersey_number: d.jersey_number,
     p_jersey_size: d.jersey_size,

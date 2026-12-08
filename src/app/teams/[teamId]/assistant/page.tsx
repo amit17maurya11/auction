@@ -45,7 +45,7 @@ export default async function AssistantPage({ params }: { params: Promise<{ team
 
       <AnalysisPanel analysis={ctx.analysis} currency={cur} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Best available fits" description="Ranked by role need, verified performance and affordability" icon={<Target />} />
           {ctx.fits.length === 0 ? (

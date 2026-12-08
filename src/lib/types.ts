@@ -459,7 +459,9 @@ export interface RegistrationDetails {
   tournament_id: string;
   player_id: string;
   mobile: string;
-  date_of_birth: string;
+  /** Older entries only; new entries store age. */
+  date_of_birth: string | null;
+  age: number | null;
   jersey_name: string;
   jersey_number: number;
   jersey_size: JerseySize;

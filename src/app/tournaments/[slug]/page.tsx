@@ -52,7 +52,7 @@ export default async function TournamentOverview({ params }: { params: Promise<{
         <StatCard label="Squad size" value={`${t.min_squad_size}–${t.max_squad_size}`} hint="players per team" icon={<Shirt />} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader title="About the tournament" icon={<Info />} />
           <CardBody className="space-y-5 text-sm text-slate-700">
@@ -90,7 +90,7 @@ export default async function TournamentOverview({ params }: { params: Promise<{
         <Card>
           <CardHeader title="Awards" icon={<Award />} />
           <CardBody>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {awards.map((a) => {
                 const p = a.player_id ? playerById.get(a.player_id) : null;
                 const tm = a.team_id ? teamById.get(a.team_id) : null;
@@ -129,7 +129,7 @@ export default async function TournamentOverview({ params }: { params: Promise<{
         {teams.length === 0 ? (
           <EmptyState title="No teams yet" description="Teams will appear once the organisers add them." icon={<Users />} />
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {teams.map((tm) => {
               const p = purses.get(tm.id) ?? { spent: 0, count: 0 };
               return (

@@ -17,7 +17,7 @@ export function NewTournamentFields() {
       <Field label="Short link name (optional)" htmlFor="slug" hint="Players will use a link like …/register/kpl-2027. Leave empty and we make it from the name.">
         <Input id="slug" name="slug" maxLength={60} placeholder="kpl-2027" autoCapitalize="none" spellCheck={false} />
       </Field>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field label="City / village" htmlFor="city">
           <Input id="city" name="city" maxLength={80} placeholder="Ketkipada" />
         </Field>

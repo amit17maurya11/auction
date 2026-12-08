@@ -123,7 +123,7 @@ export default async function ScoutPlayerPage({ params }: { params: Promise<{ te
         <CareerStatsGrid stats={stats} />
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader title="Tournament history" icon={<History />} />
@@ -200,7 +200,7 @@ export default async function ScoutPlayerPage({ params }: { params: Promise<{ te
               {videos.length === 0 ? (
                 <p className="text-sm text-slate-500">No approved highlights.</p>
               ) : (
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {videos.map((v) => (
                     <div key={v.id}>
                       <VideoEmbed video={v} signedUrl={urls.get(v.id)} />

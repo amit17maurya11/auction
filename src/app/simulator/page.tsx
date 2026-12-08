@@ -66,7 +66,7 @@ export default async function SimulatorPage() {
           </span>
         </div>
       </section>
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-2">
           <CardHeader title="New practice auction" description="Set up the pool, teams and rules" icon={<Play />} />
           <CardBody>

@@ -37,7 +37,7 @@ export default async function CertificatesPage() {
           icon={<ScrollText />}
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {certs.map((c) => (
             <Card key={c.id} className={c.revoked ? "overflow-hidden opacity-75" : "overflow-hidden"}>
               <div className={c.revoked ? "h-1.5 bg-slate-300" : "h-1.5 bg-gradient-to-r from-gold-300 via-gold-500 to-brand-600"} aria-hidden />

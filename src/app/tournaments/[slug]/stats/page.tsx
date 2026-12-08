@@ -37,7 +37,7 @@ export default async function StatsPage({ params }: { params: Promise<{ slug: st
   const potm = top([...stats].filter((s) => s.player_of_match_awards > 0).sort((a, b) => b.player_of_match_awards - a.player_of_match_awards), 5);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Board
         title="Top batsmen" icon={<Swords />}
         cols={["Runs", "Inns", "Avg", "SR", "HS"]}

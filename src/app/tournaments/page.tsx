@@ -54,7 +54,7 @@ export default async function TournamentsPage({ searchParams }: { searchParams: 
       {tournaments.length === 0 ? (
         <EmptyState title="No tournaments found" description="Try a different search or check back soon." icon={<Trophy />} />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {tournaments.map((t) => (
             <TournamentCard key={t.id} t={t} />
           ))}

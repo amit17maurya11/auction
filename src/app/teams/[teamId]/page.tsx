@@ -42,7 +42,7 @@ export default async function TeamHubPage({ params }: { params: Promise<{ teamId
         maxSquad={tournament.max_squad_size}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader
             title={`Current squad (${squad.length})`}
@@ -151,7 +151,7 @@ export default async function TeamHubPage({ params }: { params: Promise<{ teamId
         </ul>
         {isOwner && (
           <CardBody className="rounded-b-2xl border-t border-slate-100 bg-slate-50/60">
-            <ActionForm action={addMember} resetOnSuccess className="grid gap-3 sm:grid-cols-[1fr_10rem_auto] sm:items-end">
+            <ActionForm action={addMember} resetOnSuccess className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_10rem_auto] sm:items-end">
               <input type="hidden" name="team_id" value={team.id} />
               <Field label="Add member by email" htmlFor="member-email">
                 <Input id="member-email" name="email" type="email" placeholder="name@example.com" required />

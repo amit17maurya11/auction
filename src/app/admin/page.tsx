@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, BadgeCheck, CalendarDays, CheckCircle2, Clapperboard, MapPin, Plus, Trophy } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarDays, CheckCircle2, Clapperboard, MapPin, Plus, Trophy, UserCog } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import type { Tournament } from "@/lib/types";
 import { formatDate, TOURNAMENT_STATUS } from "@/lib/format";
@@ -43,7 +43,7 @@ export default async function AdminHome() {
     <div>
       <PageHeader eyebrow="Organiser" title="What do you want to do?" description="Create a tournament, or continue with one you're running. We'll show you the next step every time." />
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {canCreate ? (
           <Link
             href="/admin/tournaments/new"
@@ -90,6 +90,17 @@ export default async function AdminHome() {
               </span>
             </Link>
           )}
+          {isPlatformAdmin && (
+            <Link href="/admin/users" className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card transition-[box-shadow,border-color] hover:border-brand-300 hover:shadow-raised">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700" aria-hidden>
+                <UserCog className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-slate-900">Users &amp; admins</span>
+                <span className="block text-sm text-slate-500">Make someone admin or organiser, or delete an account.</span>
+              </span>
+            </Link>
+          )}
         </div>
       </div>
 
@@ -102,7 +113,7 @@ export default async function AdminHome() {
           action={canCreate ? <LinkButton href="/admin/tournaments/new">Create a tournament</LinkButton> : undefined}
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {tournaments.map((t) => {
             const role = roleBy.get(t.id);
             const state = states.get(t.id);

@@ -113,7 +113,7 @@ export default async function PlannerPage({
         plannedSpend={plannedSpend}
       />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title={`Current squad (${squad.length})`} icon={<UsersRound />} />
           <CardBody>
@@ -209,7 +209,7 @@ export default async function PlannerPage({
         <CardBody>
           <ActionForm action={saveRequirements}>
             <input type="hidden" name="team_id" value={team.id} />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {ROLES.map((role) => (
                 <fieldset key={role} className="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 disabled:opacity-70" disabled={!canBid}>
                   <legend className="px-1.5 text-sm font-semibold text-slate-800">{PLAYING_ROLES[role]}</legend>

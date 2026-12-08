@@ -50,7 +50,7 @@ export default async function EditPassportPage() {
         <CardBody>
           <ActionForm action={savePassport} className="space-y-5">
             <PhotoUpload userId={user.id} name={player?.full_name ?? profile.full_name} initialUrl={player?.photo_url ?? null} />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Full name" htmlFor="full_name" className="sm:col-span-2">
                 <Input
                   id="full_name"

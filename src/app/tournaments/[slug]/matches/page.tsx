@@ -45,7 +45,7 @@ export default async function MatchesPage({ params }: { params: Promise<{ slug: 
           {title}
           <span className="text-base font-semibold text-slate-400">{list.length}</span>
         </h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {list.map((m) => (
             <MatchCard key={m.id} match={m} teams={teamMap} slug={t.slug} potm={m.player_of_match_id && m.stats_verified ? potm.get(m.player_of_match_id) : null} />
           ))}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PasswordInput } from "@/components/ui/password-input";
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import { ActionForm, SubmitButton } from "@/components/ui/action-form";
@@ -39,10 +40,10 @@ export default async function SettingsPage() {
           <CardBody>
             <ActionForm action={changePassword} className="space-y-4" resetOnSuccess>
               <Field label="New password" htmlFor="password">
-                <Input id="password" name="password" type="password" minLength={8} required autoComplete="new-password" />
+                <PasswordInput id="password" name="password" minLength={8} required autoComplete="new-password" />
               </Field>
               <Field label="Confirm password" htmlFor="confirm">
-                <Input id="confirm" name="confirm" type="password" minLength={8} required autoComplete="new-password" />
+                <PasswordInput id="confirm" name="confirm" minLength={8} required autoComplete="new-password" />
               </Field>
               <SubmitButton variant="secondary">Update password</SubmitButton>
             </ActionForm>

@@ -55,7 +55,7 @@ export default async function ShortlistPage({ params }: { params: Promise<{ team
           icon={<Star />}
         />
       ) : (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {shortlist.map((s) => {
             const st = stats.get(s.player_id);
             const avail = available.get(s.player_id);

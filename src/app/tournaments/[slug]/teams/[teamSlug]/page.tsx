@@ -137,7 +137,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         {matches.length === 0 ? (
           <EmptyState icon={<CalendarDays />} title="No matches scheduled yet" description="Fixtures appear here once the organisers publish the schedule." />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {matches.map((m) => (
               <MatchCard key={m.id} match={m} teams={teamMap} slug={t.slug} />
             ))}

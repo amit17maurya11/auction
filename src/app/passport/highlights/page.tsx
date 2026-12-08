@@ -42,7 +42,7 @@ export default async function HighlightsPage() {
         description="Show team owners what you can do before the auction. Every highlight is reviewed by an organiser before it becomes visible."
       />
       <PassportNav />
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader icon={<Upload />} title="Upload a video" description={`${videos.length}/10 highlights used`} />

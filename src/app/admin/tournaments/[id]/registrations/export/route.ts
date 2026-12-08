@@ -20,7 +20,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   const { data: det } = await supabase.from("registration_details").select("*").eq("tournament_id", id).limit(5000);
   const details = new Map(((det as RegistrationDetails[]) ?? []).map((d) => [d.registration_id, d]));
 
-  const header = ["Player ID", "Name", "Status", "Mobile", "Date of birth", "Role", "Batting", "Bowling", "City", "Jersey name", "Jersey number", "Jersey size", "Base price", "UTR / reference", "Registered at"];
+  const header = ["Player ID", "Name", "Status", "Mobile", "Age", "Role", "Batting", "Bowling", "City", "Jersey name", "Jersey number", "Jersey size", "Base price", "UTR / reference", "Registered at"];
   const esc = (v: unknown) => {
     const s = v === null || v === undefined ? "" : String(v);
     // neutralise spreadsheet formulas and quote
@@ -37,7 +37,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
         p.full_name,
         REGISTRATION_STATUS[r.status],
         d?.mobile,
-        d?.date_of_birth,
+        d?.age,
         PLAYING_ROLES[p.playing_role],
         BATTING_STYLES[p.batting_style],
         BOWLING_STYLES[p.bowling_style],

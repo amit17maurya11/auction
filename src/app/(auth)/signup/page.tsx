@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PasswordInput } from "@/components/ui/password-input";
 import type { Metadata } from "next";
 import { ActionForm, SubmitButton } from "@/components/ui/action-form";
 import { Field, Input } from "@/components/ui/form";
@@ -43,7 +44,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
           <Input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" />
         </Field>
         <Field label="Password" htmlFor="password" hint="At least 8 characters.">
-          <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} />
+          <PasswordInput id="password" name="password" autoComplete="new-password" required minLength={8} />
         </Field>
         <SubmitButton className="w-full" size="lg" pendingText="Creating account…">
           Create account

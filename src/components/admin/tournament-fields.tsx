@@ -21,7 +21,7 @@ export function TournamentFields({
   return (
     <div>
       <FormSection id="basics" title="Basics" description="Name, link and format shown to players and the public." icon={<Trophy />}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {bannerSlot && <div className="sm:col-span-2">{bannerSlot}</div>}
           <Field label="Tournament name" htmlFor="name" className="sm:col-span-2">
             <Input id="name" name="name" defaultValue={t?.name} required minLength={3} maxLength={120} placeholder="Ketkipada Premier League 2027" />
@@ -47,7 +47,7 @@ export function TournamentFields({
       </FormSection>
 
       <FormSection id="details" title="Dates & venue" description="Where and when the matches are played." icon={<CalendarDays />}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="City" htmlFor="city">
             <Input id="city" name="city" defaultValue={t?.city ?? ""} maxLength={80} placeholder="Ketkipada" />
           </Field>
@@ -64,7 +64,7 @@ export function TournamentFields({
       </FormSection>
 
       <FormSection id="rules" title="Money & squad rules" description="Every team gets the same purse. Bids are checked against these limits." icon={<Wallet />}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Team purse (budget)" htmlFor="team_budget">
             <Input id="team_budget" name="team_budget" type="number" min={1} step={1} inputMode="numeric" defaultValue={t?.team_budget ?? 1000000} required />
           </Field>
@@ -84,7 +84,7 @@ export function TournamentFields({
       </FormSection>
 
       <FormSection id="payment" title="Payment" description="What players pay to register, and how." icon={<IndianRupee />}>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Registration fee" htmlFor="registration_fee" hint="0 for free registration.">
             <Input id="registration_fee" name="registration_fee" type="number" min={0} step={1} inputMode="numeric" defaultValue={t?.registration_fee ?? 0} required />
           </Field>

@@ -139,7 +139,7 @@ export default async function SimSessionPage({ params }: { params: Promise<{ id:
                 </SubmitButton>
               </ActionForm>
             </div>
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
               <section
                 aria-label="Player on the block"
                 className="surface-stadium pitch-stripes relative overflow-hidden rounded-2xl p-5 text-white shadow-raised ring-1 ring-white/10 sm:p-7 lg:col-span-2"
@@ -302,7 +302,7 @@ export default async function SimSessionPage({ params }: { params: Promise<{ id:
               </Card>
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
               <Card className="lg:col-span-2">
                 <CardHeader title="Purses" icon={<Wallet />} />
                 <ul className="divide-y divide-slate-100">

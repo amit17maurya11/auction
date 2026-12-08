@@ -38,7 +38,7 @@ export default async function TeamsAdmin({ params }: { params: Promise<{ id: str
         Create each team and type the <strong>owner&apos;s email</strong> — owners must sign up on this website first. Owners then plan their squad and bid in the auction from
         their phone. You need at least <strong>2 teams with owners</strong> before the auction.
       </PageIntro>
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           {teams.length > 0 && (
             <p className="text-sm text-slate-600">

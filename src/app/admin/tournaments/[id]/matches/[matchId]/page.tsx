@@ -64,7 +64,7 @@ export default async function ScorecardPage({ params }: { params: Promise<{ id: 
       <Card>
         <CardHeader title="Live score & result" description="Updates appear instantly on the public matches page." />
         <CardBody>
-          <ActionForm action={updateLiveScore} className="grid gap-4 sm:grid-cols-2">
+          <ActionForm action={updateLiveScore} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <H />
             {locked && <input type="hidden" name="potm_locked" value="1" />}
             <Field label="Status">

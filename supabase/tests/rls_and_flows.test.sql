@@ -352,16 +352,16 @@ select pg_temp.as_user(:ORG);
 insert into public.tournaments (id, slug, name, created_by, status, registration_open, registration_fee, team_budget, min_base_price)
 values ('10000000-0000-0000-0000-0000000000a1', 'kpl', 'Ketkipada Premier League', :ORG, 'registration', true, 300, 100000, 1000);
 select pg_temp.as_user(:OUT);
-select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01', 'OSCAR', 7, 'L', '00000000-0000-0000-0000-000000000006/pay.png')$$, 'player details first');
+select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01'::date, 'OSCAR', 7, 'L', '00000000-0000-0000-0000-000000000006/pay.png')$$, 'player details first');
 insert into public.players (user_id, full_name, playing_role) values (:OUT, 'Oscar Outsider', 'all_rounder');
-select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01', 'OSCAR', 7, 'L', null)$$, 'payment screenshot');
-select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01', 'OSCAR', 7, 'L', 'someone-else/pay.png')$$, 'Invalid payment screenshot');
-select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '12345', '1999-05-01', 'OSCAR', 7, 'L', '00000000-0000-0000-0000-000000000006/pay.png')$$, 'check constraint');
-select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '98765 43210', '1999-05-01', 'Oscar', 7, 'l', '00000000-0000-0000-0000-000000000006/pay.png', 'UTR999');
+select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01'::date, 'OSCAR', 7, 'L', null)$$, 'payment screenshot');
+select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01'::date, 'OSCAR', 7, 'L', 'someone-else/pay.png')$$, 'Invalid payment screenshot');
+select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '12345', '1999-05-01'::date, 'OSCAR', 7, 'L', '00000000-0000-0000-0000-000000000006/pay.png')$$, 'check constraint');
+select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '98765 43210', '1999-05-01'::date, 'Oscar', 7, 'l', '00000000-0000-0000-0000-000000000006/pay.png', 'UTR999');
 select pg_temp.check((select status = 'payment_submitted' and payment_proof_path like '%/pay.png' from public.registrations where tournament_id = '10000000-0000-0000-0000-0000000000a1'), 'kpl registration submitted');
 select pg_temp.check((select mobile = '9876543210' and jersey_name = 'OSCAR' and jersey_size = 'L' from public.registration_details), 'details normalised + visible to player');
 -- resubmitting updates the same entry
-select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01', 'OZZY', 10, 'XL', '00000000-0000-0000-0000-000000000006/pay2.png');
+select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01'::date, 'OZZY', 10, 'XL', '00000000-0000-0000-0000-000000000006/pay2.png');
 select pg_temp.check((select count(*) = 1 and bool_and(jersey_number = 10) from public.registration_details), 'resubmission updates entry');
 select pg_temp.as_user(:OWN1);
 select pg_temp.check((select count(*) from public.registration_details) = 0, 'other users cannot see private details');
@@ -372,7 +372,7 @@ select pg_temp.check((select count(*) from public.registration_details where jer
 select pg_temp.check((select count(*) from public.notifications where type = 'new_registration') >= 1, 'organiser notified of new entry');
 select public.review_registration((select id from public.registrations where tournament_id = '10000000-0000-0000-0000-0000000000a1'), 'verify_payment');
 select pg_temp.as_user(:OUT);
-select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01', 'X', 1, 'M', '00000000-0000-0000-0000-000000000006/pay3.png')$$, 'already confirmed');
+select pg_temp.expect_error($$select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9876543210', '1999-05-01'::date, 'X', 1, 'M', '00000000-0000-0000-0000-000000000006/pay3.png')$$, 'already confirmed');
 reset role;
 
 
@@ -384,7 +384,7 @@ update public.app_settings set value = 'https://cric.example' where key = 'site_
 insert into vault.decrypted_secrets values ('brevo_api_key', 'test-key');
 -- simulate organiser flow on a fresh registration of P2 in KPL
 select pg_temp.as_user(:P2);
-select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9123456780', '1998-02-02', 'SAM', 9, 'M', '00000000-0000-0000-0000-000000000004/pay.png');
+select public.submit_tournament_registration('10000000-0000-0000-0000-0000000000a1', '9123456780', '1998-02-02'::date, 'SAM', 9, 'M', '00000000-0000-0000-0000-000000000004/pay.png');
 select pg_temp.as_user(:ORG);
 select public.review_registration((select r.id from public.registrations r join public.players p on p.id = r.player_id where p.user_id = :P2 and r.tournament_id = '10000000-0000-0000-0000-0000000000a1'), 'verify_payment');
 select public.review_registration((select r.id from public.registrations r join public.players p on p.id = r.player_id where p.user_id = :P2 and r.tournament_id = '10000000-0000-0000-0000-0000000000a1'), 'approve');
@@ -415,5 +415,66 @@ select pg_temp.check((select count(*) from public.notifications where title = 'M
 -- html is escaped
 select public.queue_notification_email(:P2, 'certificate', '<b>x</b>', '<script>', null);
 select pg_temp.check((select body->>'htmlContent' not like '%<script>%' from net.calls order by id desc limit 1), 'email html escaped');
+
+
+-- ------------------------------------------------------- admin management (CRUD)
+select pg_temp.as_user(:OWN1);
+select pg_temp.expect_error($$select public.admin_add_player('10000000-0000-0000-0000-0000000000a1', 'Cash Player', '9000000001', 22, 'batsman', 'right_hand', 'none', 'Ketkipada', 'CASH', 5, 'M', 'approved')$$, 'Not authorized');
+select pg_temp.as_user(:ORG);
+select pg_temp.expect_error($$select public.admin_add_player('10000000-0000-0000-0000-0000000000a1', 'X', '9000000001', 22, 'batsman', 'right_hand', 'none', null, 'CASH', 5, 'M', 'approved')$$, 'full name');
+select pg_temp.expect_error($$select public.admin_add_player('10000000-0000-0000-0000-0000000000a1', 'Cash Player', '123', 22, 'batsman', 'right_hand', 'none', null, 'CASH', 5, 'M', 'approved')$$, 'mobile');
+select public.admin_add_player('10000000-0000-0000-0000-0000000000a1', 'Cash Player', '90000 00001', 22, 'batsman', 'right_hand', 'none', 'Ketkipada', 'cash', 5, 'm', 'approved', 7000);
+select pg_temp.check((select r.status = 'approved' and r.base_price = 7000 and p.user_id is null and p.player_code like 'SE-%' and d.mobile = '9000000001' and d.jersey_name = 'CASH'
+                      from public.registrations r join public.players p on p.id = r.player_id join public.registration_details d on d.registration_id = r.id
+                      where p.full_name = 'Cash Player'), 'admin added offline player');
+select public.admin_update_registration((select r.id from public.registrations r join public.players p on p.id = r.player_id where p.full_name = 'Cash Player'),
+  'Cash Player Edited', '9000000002', 23, 'bowler', 'left_hand', 'left_arm_fast', 'Mumbai', 'EDIT', 9, 'XL', 8000);
+select pg_temp.check((select p.full_name = 'Cash Player Edited' and p.playing_role = 'bowler' and d.mobile = '9000000002' and d.jersey_size = 'XL' and r.base_price = 8000
+                      from public.registrations r join public.players p on p.id = r.player_id join public.registration_details d on d.registration_id = r.id
+                      where p.full_name = 'Cash Player Edited'), 'admin edited entry');
+select public.admin_delete_registration((select r.id from public.registrations r join public.players p on p.id = r.player_id where p.full_name = 'Cash Player Edited'));
+select pg_temp.check((select count(*) from public.players where full_name = 'Cash Player Edited') = 0, 'deleting offline entry removes its passport too');
+-- squad players cannot be deleted
+select pg_temp.expect_error($$select public.admin_delete_registration((select r.id from public.registrations r join public.players p on p.id = r.player_id where p.user_id = '00000000-0000-0000-0000-000000000004' and r.tournament_id = '10000000-0000-0000-0000-0000000000a1'))$$, 'team squad');
+-- accounts: only platform admins
+select pg_temp.expect_error($$select * from public.admin_list_users()$$, 'Not authorized');
+select pg_temp.expect_error($$select public.admin_set_user_role('00000000-0000-0000-0000-000000000006', 'admin')$$, 'Not authorized');
+select pg_temp.as_user(:ADMIN);
+select pg_temp.check((select count(*) from public.admin_list_users() ) >= 8, 'admin lists users');
+select pg_temp.check((select count(*) from public.admin_list_users('scorer')) = 1, 'user search');
+select public.admin_set_user_role('00000000-0000-0000-0000-000000000006', 'organizer');
+select pg_temp.check((select role from public.profiles where id = '00000000-0000-0000-0000-000000000006') = 'organizer', 'role changed');
+select pg_temp.expect_error($$select public.admin_set_user_role('00000000-0000-0000-0000-00000000000a', 'user')$$, 'own admin role');
+select pg_temp.expect_error($$select public.admin_delete_user('00000000-0000-0000-0000-00000000000a')$$, 'own account');
+select pg_temp.expect_error($$select public.admin_delete_user('00000000-0000-0000-0000-000000000001')$$, 'owns a team');
+select public.admin_delete_user('00000000-0000-0000-0000-000000000006');
+reset role;
+select pg_temp.check((select count(*) from auth.users where id = '00000000-0000-0000-0000-000000000006') = 0
+                     and (select count(*) from public.players where full_name = 'Oscar Outsider') = 0, 'user + passport deleted');
+select pg_temp.check((select count(*) from public.audit_logs where action in ('admin_add_player', 'admin_delete_registration', 'admin_delete_user')) = 3, 'admin actions audited');
+
+
+-- ------------------------------------------------------- age instead of date of birth
+select pg_temp.check((select bool_and(age is not null) from public.registration_details), 'existing entries back-filled with age');
+select pg_temp.as_user(:ORG);
+select public.admin_add_player('10000000-0000-0000-0000-0000000000a1', 'Age Player', '9000000009', 24, 'batsman', 'right_hand', 'none', null, 'AGE', 3, 'M', 'approved');
+select pg_temp.check((select d.age = 24 and d.date_of_birth is null from public.registration_details d join public.players p on p.id = d.player_id where p.full_name = 'Age Player'), 'admin adds player with age');
+select pg_temp.expect_error($$select public.admin_add_player('10000000-0000-0000-0000-0000000000a1', 'Too Old', '9000000008', 120, 'batsman', 'right_hand', 'none', null, 'X', 3, 'M', 'approved')$$, 'valid age');
+select public.admin_update_registration((select r.id from public.registrations r join public.players p on p.id = r.player_id where p.full_name = 'Age Player'),
+  'Age Player', '9000000009', 31, 'batsman', 'right_hand', 'none', null, 'AGE', 3, 'M');
+select pg_temp.check((select d.age = 31 from public.registration_details d join public.players p on p.id = d.player_id where p.full_name = 'Age Player'), 'admin edits age');
+reset role;
+-- player self-registration with age (new tournament so the player can register)
+select pg_temp.as_user(:ORG);
+insert into public.tournaments (id, slug, name, created_by, status, registration_open, registration_fee) values ('10000000-0000-0000-0000-0000000000c1', 'age-cup', 'Age Cup', :ORG, 'registration', true, 0);
+select pg_temp.as_user(:P1);
+select pg_temp.expect_error($$select public.submit_tournament_registration(p_tournament => '10000000-0000-0000-0000-0000000000c1', p_mobile => '9876500000', p_age => 3, p_jersey_name => 'PAT', p_jersey_number => 1, p_jersey_size => 'M', p_proof_path => null)$$, 'valid age');
+select public.submit_tournament_registration(p_tournament => '10000000-0000-0000-0000-0000000000c1', p_mobile => '9876500000', p_age => 27, p_jersey_name => 'PAT', p_jersey_number => 1, p_jersey_size => 'M', p_proof_path => null);
+select pg_temp.check((select age = 27 from public.registration_details where tournament_id = '10000000-0000-0000-0000-0000000000c1'), 'player registers with age');
+-- the old (date of birth) version still works and fills age automatically
+select pg_temp.as_user(:P2);
+select public.submit_tournament_registration(p_tournament => '10000000-0000-0000-0000-0000000000c1', p_mobile => '9876500001', p_date_of_birth => '2000-01-01', p_jersey_name => 'SAM', p_jersey_number => 2, p_jersey_size => 'M', p_proof_path => null);
+select pg_temp.check((select d.age between 25 and 27 from public.registration_details d join public.players p on p.id = d.player_id where d.tournament_id = '10000000-0000-0000-0000-0000000000c1' and p.user_id = :P2), 'old DOB version still works, age derived');
+reset role;
 
 select 'ok' as result;

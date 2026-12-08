@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PasswordInput } from "@/components/ui/password-input";
 import type { Metadata } from "next";
 import { ActionForm, SubmitButton } from "@/components/ui/action-form";
 import { Field, Input } from "@/components/ui/form";
@@ -43,7 +44,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <Input id="email" name="email" type="email" autoComplete="email" inputMode="email" required placeholder="you@example.com" />
         </Field>
         <Field label="Password" htmlFor="password">
-          <Input id="password" name="password" type="password" autoComplete="current-password" required />
+          <PasswordInput id="password" name="password" autoComplete="current-password" required />
         </Field>
         <SubmitButton className="w-full" size="lg" pendingText="Signing in…">
           Sign in

@@ -60,7 +60,7 @@ export function SimReport({ session, states, players, minBase }: { session: SimS
         <StatCard label="Unsold players" value={unsold} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Your final squad" />
           <ul className="divide-y divide-slate-100">

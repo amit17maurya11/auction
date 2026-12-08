@@ -42,7 +42,7 @@ export default async function AwardsAdmin({ params, searchParams }: { params: Pr
     <div className="space-y-6">
       <Card>
         <CardHeader title="Tournament awards" description="Setting an award grants the matching achievement badge and certificate. Reassigning revokes them from the previous holder." />
-        <CardBody className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <CardBody className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {(Object.keys(AWARD_TYPES) as AwardType[]).map((type) => {
             const current = awards.get(type);
             const isTeam = type === "winner" || type === "runner_up";
@@ -90,7 +90,7 @@ export default async function AwardsAdmin({ params, searchParams }: { params: Pr
         </CardBody>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader title="Special Recognition" description="A manual badge for spirit, leadership or other contributions." />
           <CardBody className="space-y-4">

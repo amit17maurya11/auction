@@ -100,7 +100,7 @@ export function BudgetPlan({ analysis, currency }: { analysis: SquadAnalysis; cu
 
 export function AnalysisPanel({ analysis, currency }: { analysis: SquadAnalysis; currency: string }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader title="Squad balance" description="Role coverage against your targets" icon={<PieChart />} />
         <CardBody>

@@ -44,7 +44,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       {videos.length === 0 ? (
         <EmptyState title="Nothing to review" description="New highlight submissions will appear here." />
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {videos.map((v, i) => (
             <Card key={v.id}>
               <CardBody className="space-y-3">

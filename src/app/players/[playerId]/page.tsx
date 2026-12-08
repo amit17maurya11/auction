@@ -162,7 +162,7 @@ export default async function PlayerProfilePage({ params }: Props) {
         </p>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader title="Achievements" icon={<Medal />} description={achievements.length ? `${achievements.length} badge${achievements.length > 1 ? "s" : ""} earned` : "No badges yet"} />
@@ -296,7 +296,7 @@ export default async function PlayerProfilePage({ params }: Props) {
                 action={isOwner ? <LinkButton href="/passport/highlights" size="sm">Add highlights</LinkButton> : undefined}
               />
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {videos.map((v) => (
                   <Card key={v.id} className="overflow-hidden">
                     <VideoEmbed video={v} signedUrl={videoUrls.get(v.id)} />

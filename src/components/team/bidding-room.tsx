@@ -254,7 +254,7 @@ export function BiddingRoom({ tournament, myTeamId, canBid, teams, shortlist }: 
         All bids are placed manually by you. The assistant and planner only advise — nothing bids automatically.
       </p>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* ------------------------------------------------ the block */}
         <section
           aria-label="Player on the block"
@@ -540,7 +540,7 @@ export function BiddingRoom({ tournament, myTeamId, canBid, teams, shortlist }: 
         </ul>
       </Card>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Card>
           <CardHeader title="Coming up" icon={<ListOrdered />} />
           <ul className="divide-y divide-slate-100">

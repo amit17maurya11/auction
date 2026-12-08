@@ -112,7 +112,7 @@ export default async function RegisterPage({
               <Alert tone="warning">Google sign-in is not switched on yet. Please use email sign-in below, or ask the organisers.</Alert>
             )}
             <OrDivider />
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <Link href={`/login?next=${encodeURIComponent(next)}`} className={buttonClass("outline", "md")}>
                 <Mail aria-hidden /> Sign in with email
               </Link>
@@ -271,7 +271,7 @@ export default async function RegisterPage({
                   <Item label="Player ID" value={player.player_code} mono />
                   <Item label="Role" value={PLAYING_ROLES[player.playing_role]} />
                   <Item label="Mobile" value={details?.mobile} />
-                  <Item label="Date of birth" value={details ? formatDate(details.date_of_birth) : undefined} />
+                  <Item label="Age" value={details?.age != null ? `${details.age} years` : undefined} />
                   <Item label="Jersey" value={details ? `${details.jersey_name} · #${details.jersey_number} · ${details.jersey_size}` : undefined} />
                 </dl>
                 {proofUrl && (

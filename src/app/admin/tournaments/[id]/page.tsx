@@ -64,7 +64,7 @@ export default async function TournamentSettings({ params }: { params: Promise<{
 
       <SetupChecklist steps={steps} extra={{ registration: registrationStep }} />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader icon={<Settings />} title="Tournament settings" description="Change details any time. Players see updates straight away." />
           <CardBody>

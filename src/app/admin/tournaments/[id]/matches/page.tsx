@@ -24,7 +24,7 @@ export default async function MatchesAdmin({ params }: { params: Promise<{ id: s
   const teamMap = new Map(teams.map((tm) => [tm.id, tm]));
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <div className="space-y-4 lg:col-span-2">
         {matches.length === 0 && <EmptyState title="No fixtures yet" description={isAdmin ? "Create the match schedule." : "Fixtures created by admins will appear here."} />}
         {matches.map((m) => (

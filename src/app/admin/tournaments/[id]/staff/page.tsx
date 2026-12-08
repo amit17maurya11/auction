@@ -26,7 +26,7 @@ export default async function StaffAdmin({ params }: { params: Promise<{ id: str
         Add people who help you run the tournament. <strong>Scorers</strong> can only enter match scores. <strong>Admins</strong> can do everything you can. They must sign
         up on this website first.
       </PageIntro>
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader icon={<Users />} title="Your helpers" description={`${staff.length + (creator ? 1 : 0)} people can manage this tournament.`} />
           <ul className="divide-y divide-slate-100">

@@ -107,7 +107,7 @@ export function RegistrationForm({
         bowling_style: get("bowling_style") as never,
         city: get("city"),
         mobile: get("mobile"),
-        date_of_birth: get("date_of_birth"),
+        age: get("age"),
         jersey_name: get("jersey_name"),
         jersey_number: get("jersey_number"),
         jersey_size: get("jersey_size") as never,
@@ -204,15 +204,15 @@ export function RegistrationForm({
       <Section n={++n} title="Your player details" hint="Saved to your permanent Player Passport — next tournament you won't need to type them again.">
         <div className="space-y-6">
           <PhotoUpload userId={userId} name={name} initialUrl={player?.photo_url ?? null} />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Full name" htmlFor="full_name">
               <Input id="full_name" name="full_name" required minLength={2} maxLength={80} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
             </Field>
             <Field label="Mobile number" htmlFor="mobile" hint="Private — only the organisers can see it.">
               <Input id="mobile" name="mobile" type="tel" required inputMode="tel" placeholder="10-digit mobile number" defaultValue={details?.mobile ?? ""} autoComplete="tel" />
             </Field>
-            <Field label="Date of birth" htmlFor="date_of_birth" hint="Private — only the organisers can see it.">
-              <Input id="date_of_birth" name="date_of_birth" type="date" required defaultValue={details?.date_of_birth ?? player?.date_of_birth ?? ""} />
+            <Field label="Age" htmlFor="age" hint="Private — only the organisers can see it.">
+              <Input id="age" name="age" type="number" required min={8} max={80} inputMode="numeric" defaultValue={details?.age ?? ""} />
             </Field>
             <Field label="Village / city (optional)" htmlFor="city">
               <Input id="city" name="city" maxLength={60} defaultValue={player?.city ?? ""} autoComplete="address-level2" />
@@ -220,7 +220,7 @@ export function RegistrationForm({
           </div>
           <div className="border-t border-slate-100 pt-5">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Cricket profile</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Playing role" htmlFor="playing_role">
                 <Select id="playing_role" name="playing_role" required defaultValue={player?.playing_role ?? ""}>
                   <Options map={PLAYING_ROLES} includeEmpty="Choose role" />
