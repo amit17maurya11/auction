@@ -209,13 +209,13 @@ export function RegistrationForm({
               <Input id="full_name" name="full_name" required minLength={2} maxLength={80} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
             </Field>
             <Field label="Mobile number" htmlFor="mobile" hint="Private — only the organisers can see it.">
-              <Input id="mobile" name="mobile" type="tel" required inputMode="tel" placeholder="98765 43210" defaultValue={details?.mobile ?? ""} autoComplete="tel" />
+              <Input id="mobile" name="mobile" type="tel" required inputMode="tel" placeholder="10-digit mobile number" defaultValue={details?.mobile ?? ""} autoComplete="tel" />
             </Field>
             <Field label="Date of birth" htmlFor="date_of_birth" hint="Private — only the organisers can see it.">
               <Input id="date_of_birth" name="date_of_birth" type="date" required defaultValue={details?.date_of_birth ?? player?.date_of_birth ?? ""} />
             </Field>
             <Field label="Village / city (optional)" htmlFor="city">
-              <Input id="city" name="city" maxLength={60} defaultValue={player?.city ?? ""} placeholder="Ketkipada" autoComplete="address-level2" />
+              <Input id="city" name="city" maxLength={60} defaultValue={player?.city ?? ""} autoComplete="address-level2" />
             </Field>
           </div>
           <div className="border-t border-slate-100 pt-5">
@@ -244,10 +244,10 @@ export function RegistrationForm({
       <Section n={++n} title="Jersey details" hint="Used for printing your team jersey.">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           <Field label="Name on jersey" htmlFor="jersey_name" className="col-span-2 sm:col-span-1">
-            <Input id="jersey_name" name="jersey_name" required maxLength={20} defaultValue={details?.jersey_name ?? ""} placeholder="AMIT" className="uppercase tracking-wide" />
+            <Input id="jersey_name" name="jersey_name" required maxLength={20} defaultValue={details?.jersey_name ?? ""} className="uppercase tracking-wide" />
           </Field>
           <Field label="Jersey number" htmlFor="jersey_number">
-            <Input id="jersey_number" name="jersey_number" type="number" required min={0} max={999} inputMode="numeric" defaultValue={details?.jersey_number ?? ""} placeholder="7" />
+            <Input id="jersey_number" name="jersey_number" type="number" required min={0} max={999} inputMode="numeric" defaultValue={details?.jersey_number ?? ""} />
           </Field>
           <Field label="Jersey size" htmlFor="jersey_size">
             <Select id="jersey_size" name="jersey_size" required defaultValue={details?.jersey_size ?? ""}>
